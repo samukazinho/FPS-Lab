@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>FPSLAB | Otimização de PCs</title>
+<style>
+:root{
+--bg:#070b14;--panel:#101b2b;--blue:#087fff;
+--cyan:#26d5ff;--text:#edf5ff;--muted:#91a7c2;
+--line:#1d3552
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif
+}
+header{
+position:sticky;top:0;z-index:5;
+background:#080e19ed;backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line)
+}
+nav{
+max-width:1150px;margin:auto;padding:17px 20px;
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--cyan)}
+nav a{color:#b3c6dc;text-decoration:none;font-size:13px;margin:8px}
+nav a:hover{color:var(--cyan)}
+main{max-width:1150px;margin:auto;padding:20px}
+.hero{
+padding:80px 10px;
+background:radial-gradient(ellipse at 75% 20%,#103c68,transparent 60%)
+}
+.tag{color:var(--cyan);letter-spacing:3px;font-weight:bold;font-size:12px}
+h1{font-size:clamp(40px,7vw,68px);margin:20px 0}
+h1 span{color:var(--cyan)}
+p{color:var(--muted);line-height:1.65}
+.btn{
+padding:13px 18px;background:var(--blue);color:white;
+border:0;border-radius:9px;font-weight:bold;cursor:pointer;
+margin:5px;text-decoration:none;display:inline-block
+}
+.btn:hover{background:#26aaff}
+.secondary{background:#192b40;border:1px solid #34516e}
+section{padding:40px 0}
+h2{font-size:29px}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px
+}
+.card,.tool{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:20px
+}
+.card:hover{border-color:var(--cyan)}
+.card p{font-size:14px}
+.icon{font-size:30px}
+label{display:block;padding:10px 0;color:#d9e9fa}
+input[type=checkbox]{width:auto;accent-color:var(--blue)}
+.result{
+background:#09243c;border:1px solid #167fc5;
+border-radius:10px;padding:15px;margin-top:15px;color:#bceaff
+}
+.warning{
+background:#29200d;border:1px solid #735a23;
+color:#ffdc8a;padding:15px;border-radius:10px;
+font-size:13px;line-height:1.6
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{
+text-align:center;border-top:1px solid var(--line);
+padding:30px;color:#7890aa;font-size:12px
+}
+@media(max-width:600px){
+nav{justify-content:center}
+.hero{padding:40px 5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">⚡ FPS<span>LAB</span></div>
+<div>
+<a href="#inicio">Início</a>
+<a href="#recursos">Recursos</a>
+<a href="#perfis">Perfis</a>
+<a href="#ferramentas">Ferramentas</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<div class="tag">ULTIMATE GAMING PERFORMANCE</div>
+<h1>SEU PC.<br><span>SEU MÁXIMO FPS.</span></h1>
+<p>
+Central de otimização para PCs fracos e notebooks.
+Ajustes, ferramentas e perfis de desempenho em um só lugar.
+</p>
+<a class="btn" href="#perfis">OTIMIZAR AGORA ↗</a>
+<a class="btn secondary" href="#recursos">CONHECER</a>
+</section>
+
+<section id="recursos">
+<h2>⚡ Central de desempenho</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🪟</div>
+<h3>Windows</h3>
+<p>Configurações de desempenho, inicialização e manutenção.</p>
+</div>
+<div class="card">
+<div class="icon">🎮</div>
+<h3>Gaming</h3>
+<p>Orientações para melhorar FPS e reduzir travamentos.</p>
+</div>
+<div class="card">
+<div class="icon">🚀</div>
+<h3>GPU</h3>
+<p>Drivers, resolução e configurações gráficas.</p>
+</div>
+<div class="card">
+<div class="icon">🧠</div>
+<h3>CPU e RAM</h3>
+<p>Gerenciamento de recursos e identificação de gargalos.</p>
+</div>
+<div class="card">
+<div class="icon">💾</div>
+<h3>Armazenamento</h3>
+<p>Organização de espaço e cuidados com SSD e HD.</p>
+</div>
+<div class="card">
+<div class="icon">🔧</div>
+<h3>Ferramentas</h3>
+<p>Utilitários e scripts de manutenção do Windows.</p>
+</div>
+</div>
+</section>
+
+<section id="perfis">
+<h2>🚀 Perfis de otimização</h2>
+<p>Escolha um perfil para visualizar as recomendações.</p>
+<div class="grid">
+<div class="card">
+<div class="icon">🥔</div>
+<h3>Potato Mode</h3>
+<p>Prioridade para FPS em computadores fracos.</p>
+<button class="btn" onclick="profile('potato')">Selecionar</button>
+</div>
+<div class="card">
+<div class="icon">⚖️</div>
+<h3>Balanced Mode</h3>
+<p>Equilíbrio entre qualidade e desempenho.</p>
+<button class="btn" onclick="profile('balanced')">Selecionar</button>
+</div>
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Performance Mode</h3>
+<p>Prioridade para desempenho e baixa latência.</p>
+<button class="btn" onclick="profile('performance')">Selecionar</button>
+</div>
+</div>
+<div class="tool" id="profileResult" style="margin-top:18px">
+Selecione um perfil para visualizar as recomendações.
+</div>
+</section>
+
+<section id="ferramentas">
+<h2>🛠️ Ferramentas do Windows</h2>
+
+<div class="tool">
+<h3>⚡ Plano de energia</h3>
+<p>Baixe scripts para ativar o plano Alto desempenho, quando disponível, e restaurar o plano anterior.</p>
+<div class="actions">
+<button class="btn" onclick="downloadScript('apply')">
+BAIXAR OTIMIZADOR
+</button>
+<button class="btn secondary" onclick="downloadScript('restore')">
+BAIXAR RESTAURAÇÃO
+</button>
+</div>
+</div>
+
+<div class="tool" style="margin-top:18px">
+<h3>📋 Checklist de otimização</h3>
+<label><input type="checkbox"> Fechar aplicativos desnecessários</label>
+<label><input type="checkbox"> Verificar programas de inicialização</label>
+<label><input type="checkbox"> Atualizar driver gráfico oficial</label>
+<label><input type="checkbox"> Conferir temperatura da CPU</label>
+<label><input type="checkbox"> Conferir temperatura da GPU</label>
+<label><input type="checkbox"> Verificar espaço livre no disco</label>
+<label><input type="checkbox"> Ajustar resolução e gráficos</label>
+<label><input type="checkbox"> Verificar consumo de memória RAM</label>
+</div>
+
+<div class="tool" style="margin-top:18px">
+<h3>🧠 Diagnóstico rápido</h3>
+<p>Escolha um componente para receber uma orientação.</p>
+<select id="diagnostico">
+<option value="">Escolher componente</option>
+<option value="cpu">CPU</option>
+<option value="gpu">GPU</option>
+<option value="ram">RAM</option>
+<option value="disco">SSD / HD</option>
+</select>
+<button class="btn" onclick="diagnose()">ANALISAR</button>
+<div class="result" id="diagnoseResult">
+Aguardando seleção...
+</div>
+</div>
+</section>
+
+<section>
+<div class="warning">
+<strong>⚠️ Segurança:</strong> os perfis são recomendações, não alterações automáticas no Windows. Revise os scripts antes de executar. Crie um ponto de restauração antes de mudanças avançadas. Nenhum ganho específico de FPS é garantido.
+</div>
+</section>
+
+</main>
+
+<footer>
+FPSLAB © 2026<br>
+Otimização de PCs fracos e notebooks.<br>
+Desempenho com responsabilidade.
+</footer>
+
+<script>
+const profiles={
+potato:{
+title:"🥔 POTATO MODE",
+desc:"Prioridade máxima para FPS.",
+items:[
+"Reduzir resolução de renderização.",
+"Usar texturas e sombras no baixo.",
+"Desativar efeitos gráficos pesados.",
+"Fechar programas desnecessários.",
+"Testar um limite de FPS estável."
+]},
+balanced:{
+title:"⚖️ BALANCED MODE",
+desc:"Equilíbrio entre qualidade e desempenho.",
+items:[
+"Usar resolução nativa quando possível.",
+"Texturas médias conforme a memória da GPU.",
+"Sombras em baixo ou médio.",
+"Manter drivers atualizados.",
+"Monitorar temperaturas."
+]},
+performance:{
+title:"⚡ PERFORMANCE MODE",
+desc:"Prioridade para desempenho e latência.",
+items:[
+"Reduzir efeitos e pós-processamento.",
+"Testar tela cheia.",
+"Ajustar limite de FPS ao hardware.",
+"Verificar modo de energia.",
+"Monitorar uso de CPU e GPU."
+]}
+};
+
+function profile(type){
+const p=profiles[type];
+const area=document.getElementById("profileResult");
+area.innerHTML="";
+const title=document.createElement("h3");
+title.textContent=p.title;
+const desc=document.createElement("p");
+desc.textContent=p.desc;
+area.append(title,desc);
+p.items.forEach(item=>{
+const label=document.createElement("label");
+const check=document.createElement("input");
+check.type="checkbox";
+label.append(check,document.createTextNode(" "+item));
+area.append(label);
+});
+}
+
+function diagnose(){
+const value=document.getElementById("diagnostico").value;
+const result=document.getElementById("diagnoseResult");
+const tips={
+cpu:"Verifique o uso da CPU, frequência e temperatura durante o jogo. Identifique processos pesados.",
+gpu:"Confira o driver oficial, a GPU utilizada pelo jogo, a resolução e a qualidade gráfica.",
+ram:"Confira o consumo de RAM e feche apenas aplicativos que você reconhece e não precisa.",
+disco:"Verifique o espaço livre e a saúde do SSD ou HD."
+};
+result.textContent=tips[value]||"Escolha um componente primeiro.";
+}
+
+const applyScript=`$ErrorActionPreference = 'Stop'
+$backup = Join-Path $env:USERPROFILE 'FPSLAB-power-backup.txt'
+if (Test-Path $backup) {
+ Write-Host "Backup ja existe. Restaure antes de aplicar novamente."
+ exit 1
+}
+$active = powercfg /getactivescheme
+if ($active -notmatch '[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}') {
+ Write-Host "Nao foi possivel identificar o plano atual."
+ exit 1
+}
+$current = $Matches[0]
+$plans = powercfg /list
+$high = $null
+foreach ($line in $plans) {
+ if ($line -match '([0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12})' -and $line -match 'High performance|Alto desempenho') {
+  $high = $Matches[1]
+  break
+ }
+}
+if (-not $high) {
+ Write-Host "Plano Alto desempenho nao encontrado. Nada foi alterado."
+ exit 1
+}
+Set-Content -Path $backup -Value $current
+powercfg /setactive $high
+Write-Host "Plano ativado. Backup salvo em $backup"
+`;
+
+const restoreScript=`$ErrorActionPreference = 'Stop'
+$backup = Join-Path $env:USERPROFILE 'FPSLAB-power-backup.txt'
+if (!(Test-Path $backup)) {
+ Write-Host "Backup nao encontrado."
+ exit 1
+}
+$previous = (Get-Content $backup -Raw).Trim()
+if ($previous -notmatch '^[0-9a-fA-F-]{36}$') {
+ Write-Host "Backup invalido."
+ exit 1
+}
+powercfg /setactive $previous
+if ($LASTEXITCODE -eq 0) {
+ Remove-Item $backup
+ Write-Host "Plano anterior restaurado."
+} else {
+ Write-Host "Falha ao restaurar. Backup mantido."
+}
+`;
+
+function downloadScript(type){
+const content=type==="apply"?applyScript:restoreScript;
+const blob=new Blob([content],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=type==="apply"?
+"FPSLAB-Otimizar.ps1":"FPSLAB-Restaurar.ps1";
+a.click();
+URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
