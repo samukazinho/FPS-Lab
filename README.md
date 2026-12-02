@@ -1,12 +1,4 @@
 🎮 FPS-Lab — The Ultimate FPS Optimization Project
-
-<p align="center">
-  **Mais desempenho. Menos limitações. Mais diversão.**
-</p>"Version" (https://img.shields.io/badge/version-1.0-blue)
-"Platform" (https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-blue)
-"Language" (https://img.shields.io/badge/language-Python-yellow)
-"Status" (https://img.shields.io/badge/status-In%20Development-orange)
-
 ---
 
 📖 SUMÁRIO
